@@ -5,6 +5,8 @@ A single fictional Christmas gift tag, written to /output/entry.txt.
 
 import os
 
+MAX_CHARS = 120
+
 LINE = (
     "To: Dad. From: The reindeer you hit in '09. "
     "I knitted this sweater myself. Wear it warm. Wear it guilty."
@@ -12,7 +14,10 @@ LINE = (
 
 
 def main() -> None:
-    assert len(LINE) <= 120, f"line is {len(LINE)} characters, over the 120 limit"
+    # Validate against the competition's character limit before writing.
+    assert len(LINE) <= MAX_CHARS, (
+        f"line is {len(LINE)} characters, over the {MAX_CHARS} limit"
+    )
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
